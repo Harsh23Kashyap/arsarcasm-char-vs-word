@@ -1,0 +1,373 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On the released ArSarcasm test file (2,110 tweets, 345 sarcastic), character 2 to 5 gram TF-IDF with logistic regression reached sarcastic F1 0.512, against 0.475 for a word unigram control with the same classifier and training data.",
+   "display_values": [
+    "2,110",
+    "345",
+    "2",
+    "5",
+    "0.512",
+    "0.475"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The char minus word difference is +0.037, 95% paired bootstrap interval [0.003, 0.070] over 2,000 resamples, which meets the sealed target of at least +0.02 with the lower end above 0.",
+   "display_values": [
+    "+0.037",
+    "95",
+    "0.003",
+    "0.070",
+    "2,000",
+    "+0.02",
+    "0"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The two models disagree on 264 of 2,110 test tweets (133 where only the char model is right, 131 where only the word model is right), above the floor of 30.",
+   "display_values": [
+    "264",
+    "2,110",
+    "133",
+    "131",
+    "30"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Sarcastic recall rose from 200 of 345 (0.580) to 231 of 345 (0.670); precision moved from 200 of 497 (0.402) to 231 of 557 (0.415); non-sarcastic F1 fell from 0.869 to 0.867.",
+   "display_values": [
+    "200",
+    "345",
+    "0.580",
+    "231",
+    "0.670",
+    "497",
+    "0.402",
+    "557",
+    "0.415",
+    "0.869",
+    "0.867",
+    "31",
+    "60",
+    "0.002"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Unseen word token share is 0.248 in 700 dialectal tweets and 0.221 in 1,410 MSA tweets; the gain is 0.041 [-0.000, 0.081] dialectal and 0.037 [-0.021, 0.092] MSA, so the intervals overlap almost fully and the dialect effect is not shown.",
+   "display_values": [
+    "0.248",
+    "700",
+    "0.221",
+    "1,410",
+    "0.041",
+    "-0.000",
+    "0.081",
+    "0.037",
+    "-0.021",
+    "0.092",
+    "0.004"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "An independent validator passed 43 of 43 checks and rejected 8 of 8 planted corruptions; a clean rerun matched 32 of 32 fields within 1e-9.",
+   "display_values": [
+    "43",
+    "8",
+    "32",
+    "1e-9"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The paper's BiLSTM (Table 8: sarcastic precision 0.62, recall 0.38, F1 0.46) was not reproduced; a balanced word TF-IDF stand-in on a 1,688 tweet development slice (267 sarcastic) reached F1 0.467 with recall 0.588 above precision 0.388, and the unweighted version found 14 of 267 (F1 0.097).",
+   "display_values": [
+    "8",
+    "0.62",
+    "0.38",
+    "0.46",
+    "1,688",
+    "267",
+    "0.467",
+    "0.588",
+    "0.388",
+    "14",
+    "0.097"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "At 2,110 tweets the detectable difference is about 0.046 F1 at 80% power, so the observed +0.037 is below it and the lower end of the interval is close to 0.",
+   "display_values": [
+    "2,110",
+    "0.046",
+    "80",
+    "+0.037"
+   ]
+  }
+ ],
+ "arms": {
+  "word": {
+   "sarcastic_precision": 0.4024144869215292,
+   "sarcastic_recall": 0.5797101449275363,
+   "sarcastic_f1": 0.4750593824228029
+  },
+  "char": {
+   "sarcastic_precision": 0.414721723518851,
+   "sarcastic_recall": 0.6695652173913044,
+   "sarcastic_f1": 0.5121951219512195
+  }
+ },
+ "n_test": 2110,
+ "cases": [
+  {
+   "row": 388,
+   "group": "char-only",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "لك"
+    ],
+    "char": [
+     "يا",
+     "يسي",
+     "لد",
+     "شو"
+    ]
+   },
+   "tweet": "يحق لك يالمولد تشوف ميسي بنص عين 😂 [link]"
+  },
+  {
+   "row": 1612,
+   "group": "char-only",
+   "dialect": "levant",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "زيادة"
+    ],
+    "char": [
+     "ان",
+     "رط",
+     "سد",
+     "بي"
+    ]
+   },
+   "tweet": "برطمان حنية مليان زيادة وماشي بيدلدق #الأسد"
+  },
+  {
+   "row": 164,
+   "group": "char-only",
+   "dialect": "levant",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "السودان",
+     "الجو"
+    ],
+    "char": [
+     "😂😂",
+     "لاب",
+     "سي",
+     "ان"
+    ]
+   },
+   "tweet": "الجو ف السلاب روسيااا 😂😂بره السلاب السودان 😂😂"
+  },
+  {
+   "row": 1961,
+   "group": "char-only",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "جوجل",
+     "متأمر",
+     "عليكوا"
+    ],
+    "char": [
+     "هه",
+     "ههه",
+     "هههه",
+     "ههههه"
+    ]
+   },
+   "tweet": "[user] ههههههه جوجل متأمر عليكوا يا تكيه [link]"
+  },
+  {
+   "row": 848,
+   "group": "word-only",
+   "dialect": "msa",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "not sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "ثم",
+     "اليمن"
+    ],
+    "char": [
+     "قر",
+     "حق",
+     "الي",
+     "#أ"
+    ]
+   },
+   "tweet": "يحرقون حلب ثم يبكون اليمن .. #أحقر_الناس"
+  },
+  {
+   "row": 1190,
+   "group": "word-only",
+   "dialect": "msa",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "not sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "يا",
+     "داعش",
+     "خوارج"
+    ],
+    "char": [
+     "الاف",
+     "ارج",
+     "ول",
+     "يا"
+    ]
+   },
+   "tweet": "معقول يا داعش يا خوارج جند الافعى [link]"
+  },
+  {
+   "row": 779,
+   "group": "char-false-alarm",
+   "dialect": "egypt",
+   "gold": "not sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "في",
+     "أرض",
+     "يكسب"
+    ],
+    "char": [
+     "الك",
+     "لك",
+     "لع",
+     "كالع"
+    ]
+   },
+   "tweet": "لكن في أرض النفاق كالعادة يكسب الكداب #كايروكي"
+  },
+  {
+   "row": 1224,
+   "group": "char-false-alarm",
+   "dialect": "egypt",
+   "gold": "not sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "بيونسيه",
+     "ضحك",
+     "اول"
+    ],
+    "char": [
+     "وا",
+     "حك",
+     "يه",
+     "زي"
+    ]
+   },
+   "tweet": "اول ما شغلوا بيونسيه كرايزي ان لوف فطست ضحك 😭😂"
+  },
+  {
+   "row": 432,
+   "group": "both-right",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "يا",
+     "حد",
+     "الرد",
+     "قالك"
+    ],
+    "char": [
+     "يا",
+     "لك",
+     "الك",
+     "فعو"
+    ]
+   },
+   "tweet": ": دفعولك كام يا ساويرس\" الرد : \" حد قالك انى مزنوق"
+  },
+  {
+   "row": 500,
+   "group": "both-right",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "مش",
+     "بوكيمون",
+     "عارف"
+    ],
+    "char": [
+     "لاب",
+     "عار",
+     "مش",
+     "هي"
+    ]
+   },
+   "tweet": "قد يأتيك الابتلاء علي هيئة بوكيمون مش عارف تجيبه 😄😄"
+  }
+ ],
+ "redacted": [
+  "handles",
+  "links",
+  "email addresses",
+  "digit runs of 8 or more"
+ ],
+ "data_sha256": "01cdf408530c269a1aed10c5033000392b8177f345fbfda87e75e6ed5a3d6f54"
+}

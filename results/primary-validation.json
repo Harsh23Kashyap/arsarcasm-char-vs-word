@@ -1,0 +1,291 @@
+{
+ "validator": "validate/validate_primary.py",
+ "inputs": {
+  "results/evaluation/primary.json": "93c39f8b43cfe91d3a69a4f68d1fb0e2a87ab1539c22631784bc7815fe3cb498",
+  "results/evaluation-amend1/discordant.json": "3ee05098436d1ac35104485e7640d1ddbaa2d8af412591b06490e4f0e82edc70",
+  "ArSarcasm_train.csv": "6705a3d11572a6f20d41e32a38abee1462c38aa93eec7d9996db8545a3da5364",
+  "ArSarcasm_test.csv": "1a0e0df65d6dde96f7e01ad81c512bf8397cc9b66a7b3ff2fa0318b793883a34"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "train csv sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "test csv sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_train recount 8437",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "train sarcastic 1337 (PROTOCOL.md)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_test recount 2110",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_test_sarcastic recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dialect values cover only the five protocol groups",
+   "ok": true,
+   "detail": "['egypt', 'gulf', 'levant', 'magreb', 'msa']"
+  },
+  {
+   "name": "group sizes partition the test set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "group sarcastic counts sum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dialectal membership recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "msa membership recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "word F1 equals harmonic mean of P and R",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "word P and R map to integer counts",
+   "ok": true,
+   "detail": "tp 200, predicted sarcastic 497"
+  },
+  {
+   "name": "word non-sarcastic F1 from the same confusion counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "word sarcastic_precision matches independent refit",
+   "ok": true,
+   "detail": "0.4024144869215292 vs 0.4024144869215292"
+  },
+  {
+   "name": "word sarcastic_recall matches independent refit",
+   "ok": true,
+   "detail": "0.5797101449275363 vs 0.5797101449275363"
+  },
+  {
+   "name": "word sarcastic_f1 matches independent refit",
+   "ok": true,
+   "detail": "0.4750593824228029 vs 0.4750593824228029"
+  },
+  {
+   "name": "word non_sarcastic_f1 matches independent refit",
+   "ok": true,
+   "detail": "0.8691533451746596 vs 0.8691533451746596"
+  },
+  {
+   "name": "char F1 equals harmonic mean of P and R",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "char P and R map to integer counts",
+   "ok": true,
+   "detail": "tp 231, predicted sarcastic 557"
+  },
+  {
+   "name": "char non-sarcastic F1 from the same confusion counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "char sarcastic_precision matches independent refit",
+   "ok": true,
+   "detail": "0.414721723518851 vs 0.414721723518851"
+  },
+  {
+   "name": "char sarcastic_recall matches independent refit",
+   "ok": true,
+   "detail": "0.6695652173913044 vs 0.6695652173913044"
+  },
+  {
+   "name": "char sarcastic_f1 matches independent refit",
+   "ok": true,
+   "detail": "0.5121951219512195 vs 0.5121951219512195"
+  },
+  {
+   "name": "char non_sarcastic_f1 matches independent refit",
+   "ok": true,
+   "detail": "0.8673899939722723 vs 0.8673899939722723"
+  },
+  {
+   "name": "primary equals char F1 minus word F1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary matches independent refit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary CI brackets the estimate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary CI within bootstrap tolerance of independent bootstrap",
+   "ok": true,
+   "detail": "[0.0032070165395394505, 0.07030193565334404] vs [0.0032070165395394505, 0.07030193565334404]"
+  },
+  {
+   "name": "bootstrap SD within tolerance",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dialectal gain matches independent refit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dialectal gain CI within bootstrap tolerance",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dialectal OOV share matches independent recount",
+   "ok": true,
+   "detail": "0.2483130904183536 vs 0.2483130904183536"
+  },
+  {
+   "name": "msa gain matches independent refit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "msa gain CI within bootstrap tolerance",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "msa OOV share matches independent recount",
+   "ok": true,
+   "detail": "0.22115857749944084 vs 0.22115857749944084"
+  },
+  {
+   "name": "discordant n_test",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant split sums",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant matches independent refit",
+   "ok": true,
+   "detail": "264 vs 264"
+  },
+  {
+   "name": "char_right_word_wrong matches independent refit",
+   "ok": true,
+   "detail": "133 vs 133"
+  },
+  {
+   "name": "word_right_char_wrong matches independent refit",
+   "ok": true,
+   "detail": "131 vs 131"
+  },
+  {
+   "name": "discordant floor is the protocol's 30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "accuracy gap equals discordant split",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the word and char arms",
+   "rejected": true
+  },
+  {
+   "name": "reorder: swap two test csv rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: char F1 +0.001",
+   "rejected": true
+  },
+  {
+   "name": "score change: primary +0.005",
+   "rejected": true
+  },
+  {
+   "name": "membership change: move one tweet from msa to dialectal",
+   "rejected": true
+  },
+  {
+   "name": "membership change: relabel one test tweet's dialect",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one sarcastic test label to False",
+   "rejected": true
+  },
+  {
+   "name": "count change: discordant minus one",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.037135739528416645,
+  "primary_ci95_independent_bootstrap": [
+   0.0032070165395394505,
+   0.07030193565334404
+  ],
+  "outcome_from_reported": "support",
+  "n_test": 2110,
+  "n_test_sarcastic": 345,
+  "discordant": 264,
+  "groups": {
+   "dialectal": {
+    "n": 700,
+    "n_sarcastic": 215,
+    "gain": 0.04137046457531679,
+    "oov_share": 0.2483130904183536
+   },
+   "msa": {
+    "n": 1410,
+    "n_sarcastic": 130,
+    "gain": 0.036941781622632675,
+    "oov_share": 0.22115857749944084
+   }
+  }
+ },
+ "tolerances": {
+  "exact": 1e-09,
+  "bootstrap_interval_and_sd": 0.01,
+  "why": "PROTOCOL.md fixes 2,000 resamples, seed 0 and percentiles but not the RNG, so an independent bootstrap can only match approximately"
+ }
+}

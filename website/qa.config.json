@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["arsarcasm-bench-prefs"],
+  "steps": [
+    {"name": "pick a word-only case", "actions": [{"click": "#case-list li:nth-child(5) button"}], "expect": [{"text": ["#compare", "Only the word model is right"]}]},
+    {"name": "show char marks only", "actions": [{"click": "[data-show=char]"}], "expect": [{"visible": "#case-slip .mc"}]},
+    {"name": "open limits", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "details:nth-of-type(3) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

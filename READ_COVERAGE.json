@@ -1,0 +1,73 @@
+{
+ "paper": {
+  "title": "From Arabic Sentiment Analysis to Sarcasm Detection: The ArSarcasm Dataset",
+  "version": "ACL Anthology 2020.osact-1.5",
+  "url": "https://aclanthology.org/2020.osact-1.5.pdf",
+  "pdf_sha256": "c3da1caa28c59484dda658a8688e5409e7687afc9ee1c9c6819127e3b5974f2d"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3 Proposed Dataset (3.1 Resources, 3.2 Annotation)",
+  "4 Statistics and Analysis (4.1 Dataset Statistics, 4.2 Sentiment in Sarcasm, 4.3 Annotation Subjectivity)",
+  "5 Effect of Sarcasm on Sentiment Analysis",
+  "6 Sarcasm Detection Baseline System",
+  "7 Conclusion and Future Work"
+ ],
+ "pages_total": 8,
+ "pages_read": 5,
+ "pages_skimmed": 3,
+ "pages_read_list": [
+  1,
+  3,
+  4,
+  5,
+  6
+ ],
+ "pages_skimmed_list": [
+  2,
+  7,
+  8
+ ],
+ "figures_total": 3,
+ "figures_inspected": [
+  "Figure 1 (ratio of sarcasm over dialects, values from text extraction, p.4)",
+  "Figure 2 (sentiment of sarcastic tweets, values from text extraction, p.4)",
+  "Figure 3 (original vs new sentiment labels, inspected as rendered image, p.5)"
+ ],
+ "tables_inspected": [
+  "Table 1",
+  "Table 2",
+  "Table 3",
+  "Table 6",
+  "Table 7",
+  "Table 8"
+ ],
+ "code": {
+  "repo": "https://github.com/iabufarha/ArSarcasm",
+  "commit": "62a114b6082e8ef652203605078de4bb16630380",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 43
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "dataset/*.csv tweet text",
+   "reason": "raw user posts; only label columns are read and nothing of the text is reproduced"
+  }
+ ],
+ "open_questions": [
+  "Which exact Mazajak model version and preprocessing produced Table 6; the paper does not state it",
+  "Whether Table 8 used the released 80/20 split or an earlier split; the paper says 80/20 and the README says the released split is 80/20, but no seed or script is published",
+  "Agreement figures (80.7%, 89.3%, 86.7%) cannot be recomputed: per-annotator labels are not released"
+ ]
+}

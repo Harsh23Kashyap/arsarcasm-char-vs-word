@@ -1,0 +1,247 @@
+{
+ "source": "ArSarcasm_test.csv",
+ "test_sha256": "1a0e0df65d6dde96f7e01ad81c512bf8397cc9b66a7b3ff2fa0318b793883a34",
+ "redacted": [
+  "handles",
+  "links",
+  "email addresses",
+  "digit runs of 8 or more"
+ ],
+ "cases": [
+  {
+   "row": 388,
+   "group": "char-only",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "لك"
+    ],
+    "char": [
+     "يا",
+     "يسي",
+     "لد",
+     "شو"
+    ]
+   },
+   "tweet": "يحق لك يالمولد تشوف ميسي بنص عين 😂 [link]"
+  },
+  {
+   "row": 1612,
+   "group": "char-only",
+   "dialect": "levant",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "زيادة"
+    ],
+    "char": [
+     "ان",
+     "رط",
+     "سد",
+     "بي"
+    ]
+   },
+   "tweet": "برطمان حنية مليان زيادة وماشي بيدلدق #الأسد"
+  },
+  {
+   "row": 164,
+   "group": "char-only",
+   "dialect": "levant",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "السودان",
+     "الجو"
+    ],
+    "char": [
+     "😂😂",
+     "لاب",
+     "سي",
+     "ان"
+    ]
+   },
+   "tweet": "الجو ف السلاب روسيااا 😂😂بره السلاب السودان 😂😂"
+  },
+  {
+   "row": 1961,
+   "group": "char-only",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "جوجل",
+     "متأمر",
+     "عليكوا"
+    ],
+    "char": [
+     "هه",
+     "ههه",
+     "هههه",
+     "ههههه"
+    ]
+   },
+   "tweet": "[user] ههههههه جوجل متأمر عليكوا يا تكيه [link]"
+  },
+  {
+   "row": 848,
+   "group": "word-only",
+   "dialect": "msa",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "not sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "ثم",
+     "اليمن"
+    ],
+    "char": [
+     "قر",
+     "حق",
+     "الي",
+     "#أ"
+    ]
+   },
+   "tweet": "يحرقون حلب ثم يبكون اليمن .. #أحقر_الناس"
+  },
+  {
+   "row": 1190,
+   "group": "word-only",
+   "dialect": "msa",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "not sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "يا",
+     "داعش",
+     "خوارج"
+    ],
+    "char": [
+     "الاف",
+     "ارج",
+     "ول",
+     "يا"
+    ]
+   },
+   "tweet": "معقول يا داعش يا خوارج جند الافعى [link]"
+  },
+  {
+   "row": 779,
+   "group": "char-false-alarm",
+   "dialect": "egypt",
+   "gold": "not sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "في",
+     "أرض",
+     "يكسب"
+    ],
+    "char": [
+     "الك",
+     "لك",
+     "لع",
+     "كالع"
+    ]
+   },
+   "tweet": "لكن في أرض النفاق كالعادة يكسب الكداب #كايروكي"
+  },
+  {
+   "row": 1224,
+   "group": "char-false-alarm",
+   "dialect": "egypt",
+   "gold": "not sarcastic",
+   "call": {
+    "word": "not sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "بيونسيه",
+     "ضحك",
+     "اول"
+    ],
+    "char": [
+     "وا",
+     "حك",
+     "يه",
+     "زي"
+    ]
+   },
+   "tweet": "اول ما شغلوا بيونسيه كرايزي ان لوف فطست ضحك 😭😂"
+  },
+  {
+   "row": 432,
+   "group": "both-right",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "يا",
+     "حد",
+     "الرد",
+     "قالك"
+    ],
+    "char": [
+     "يا",
+     "لك",
+     "الك",
+     "فعو"
+    ]
+   },
+   "tweet": ": دفعولك كام يا ساويرس\" الرد : \" حد قالك انى مزنوق"
+  },
+  {
+   "row": 500,
+   "group": "both-right",
+   "dialect": "egypt",
+   "gold": "sarcastic",
+   "call": {
+    "word": "sarcastic",
+    "char": "sarcastic"
+   },
+   "evidence": {
+    "word": [
+     "مش",
+     "بوكيمون",
+     "عارف"
+    ],
+    "char": [
+     "لاب",
+     "عار",
+     "مش",
+     "هي"
+    ]
+   },
+   "tweet": "قد يأتيك الابتلاء علي هيئة بوكيمون مش عارف تجيبه 😄😄"
+  }
+ ]
+}

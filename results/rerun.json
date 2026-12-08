@@ -1,0 +1,57 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked venv environment/.venv (uv.lock, sealed); no new build; python -B with PYTHONDONTWRITEBYTECODE=1, so no bytecode cache is read or written; scikit-learn has no on-disk cache in this pipeline",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 python3 -m prt heavy -- ./environment/.venv/bin/python -B ./scripts/rerun_clean.py"
+ ],
+ "methods_rerun": [
+  "word arm",
+  "char arm",
+  "paired bootstrap (primary and both groups)",
+  "group OOV shares",
+  "AMENDMENT-1 discordant count"
+ ],
+ "output_dir": "results/rerun-1/",
+ "compared": [
+  "results/evaluation/primary.json#/arms/char/non_sarcastic_f1",
+  "results/evaluation/primary.json#/arms/char/sarcastic_f1",
+  "results/evaluation/primary.json#/arms/char/sarcastic_precision",
+  "results/evaluation/primary.json#/arms/char/sarcastic_recall",
+  "results/evaluation/primary.json#/arms/word/non_sarcastic_f1",
+  "results/evaluation/primary.json#/arms/word/sarcastic_f1",
+  "results/evaluation/primary.json#/arms/word/sarcastic_precision",
+  "results/evaluation/primary.json#/arms/word/sarcastic_recall",
+  "results/evaluation/primary.json#/groups/dialectal/ci95/0",
+  "results/evaluation/primary.json#/groups/dialectal/ci95/1",
+  "results/evaluation/primary.json#/groups/dialectal/gain",
+  "results/evaluation/primary.json#/groups/dialectal/n",
+  "results/evaluation/primary.json#/groups/dialectal/n_sarcastic",
+  "results/evaluation/primary.json#/groups/dialectal/oov_share",
+  "results/evaluation/primary.json#/groups/msa/ci95/0",
+  "results/evaluation/primary.json#/groups/msa/ci95/1",
+  "results/evaluation/primary.json#/groups/msa/gain",
+  "results/evaluation/primary.json#/groups/msa/n",
+  "results/evaluation/primary.json#/groups/msa/n_sarcastic",
+  "results/evaluation/primary.json#/groups/msa/oov_share",
+  "results/evaluation/primary.json#/n_test",
+  "results/evaluation/primary.json#/n_test_sarcastic",
+  "results/evaluation/primary.json#/n_train",
+  "results/evaluation/primary.json#/primary/bootstrap_sd",
+  "results/evaluation/primary.json#/primary/char_minus_word_sarcastic_f1",
+  "results/evaluation/primary.json#/primary/ci95/0",
+  "results/evaluation/primary.json#/primary/ci95/1",
+  "results/evaluation-amend1/discordant.json#/char_right_word_wrong",
+  "results/evaluation-amend1/discordant.json#/discordant",
+  "results/evaluation-amend1/discordant.json#/floor",
+  "results/evaluation-amend1/discordant.json#/n_test",
+  "results/evaluation-amend1/discordant.json#/word_right_char_wrong"
+ ],
+ "excluded_fields": [
+  "progress.jsonl timestamps"
+ ],
+ "tolerances": {
+  "all numeric fields": "absolute difference below 1e-09 (PROTOCOL.md Rerun tolerance)"
+ },
+ "matched": true,
+ "differences": []
+}

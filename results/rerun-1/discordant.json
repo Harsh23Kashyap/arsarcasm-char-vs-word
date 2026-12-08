@@ -1,0 +1,7 @@
+{
+ "n_test": 2110,
+ "discordant": 264,
+ "char_right_word_wrong": 133,
+ "word_right_char_wrong": 131,
+ "floor": 30
+}

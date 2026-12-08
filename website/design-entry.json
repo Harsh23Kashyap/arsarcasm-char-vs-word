@@ -1,0 +1,9 @@
+{
+ "slug": "arsarcasm-char-vs-word",
+ "institution": "Edinburgh",
+ "area": "Arabic NLP, sarcasm detection",
+ "accent": "#b80995",
+ "type_pairing": "Iowan Old Style serif headings, system sans body, Geeza Pro or Noto Naskh Arabic for tweet text, ui-monospace for n-grams",
+ "archetype": "tweet-slip split: question, paper result and our finding beside one saved tweet slip with the char model's n-grams marked in magenta and the word model's words boxed in grey, then the paper half beside our half under setting-named headings, then a tweet bench with case list, evidence slip, compare toggle and export, one two-arm precision and recall chart, then closed disclosures",
+ "signature": "magenta marker strokes under the character n-grams the char model weighted inside the right-to-left tweet, grey boxes for the word model's words"
+}

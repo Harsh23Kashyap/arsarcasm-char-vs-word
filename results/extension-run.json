@@ -1,0 +1,54 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c <run_with_receipt wrapper> ./environment/.venv/bin/python ./scripts/run_evaluation.py",
+ "started": "2026-12-06T00:27:49+0530",
+ "finished": "2026-12-06T00:27:52+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/evaluation/primary.json",
+  "results/evaluation/progress.jsonl",
+  "results/evaluation.receipt.json.gz",
+  "results/evaluation-amend1/discordant.json",
+  "results/evaluation-amend1/progress.jsonl",
+  "results/evaluation-amend1.receipt.json.gz",
+  "AMENDMENT-1.md"
+ ],
+ "receipts": 2,
+ "primary_result": {
+  "char_minus_word_sarcastic_f1": 0.0371,
+  "ci95": [
+   0.0032,
+   0.0703
+  ],
+  "target": "at least +0.02 with lower CI above 0",
+  "target_met": true,
+  "discordant_tweets": 264,
+  "discordant_floor": 30,
+  "outcome": "support"
+ },
+ "mechanism": {
+  "dialectal": {
+   "n": 700,
+   "oov_share": 0.248,
+   "gain": 0.0414,
+   "ci95": [
+    -0.0004,
+    0.0811
+   ]
+  },
+  "msa": {
+   "n": 1410,
+   "oov_share": 0.221,
+   "gain": 0.0369,
+   "ci95": [
+    -0.0206,
+    0.0919
+   ]
+  },
+  "rule_met": true,
+  "note": "descriptive only; group intervals overlap almost fully"
+ },
+ "amendments": [
+  "AMENDMENT-1.md: discordant count, new run directory results/evaluation-amend1/"
+ ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Character n-grams on ArSarcasm</title>
+  <meta name="description" content="A rerun on the released ArSarcasm test file: character 2 to 5 grams against word unigrams for Arabic sarcasm detection.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="mast-name">ArSarcasm, read by character</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check your connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Do character pieces find Arabic sarcasm that whole words miss?</h1>
+          <p class="paper-line"><span class="tag">The paper</span> Abu Farha and Magdy built ArSarcasm, a set of Arabic tweets labelled for sarcasm, sentiment and dialect, and showed that sarcasm is hard to catch: their BiLSTM found 0.38 of sarcastic tweets at precision 0.62 (F1 0.46).</p>
+          <p class="finding"><span class="tag">Our rerun on the released test file</span> A character 2 to 5 gram model reached sarcastic F1 <strong>0.512</strong> on 2,110 test tweets (345 sarcastic), against <strong>0.475</strong> for a word unigram control with the same classifier: a gain of <bdi>+0.037</bdi>, 95% interval [0.003, 0.070].</p>
+          <p class="actions"><a class="button" href="#bench">Open the tweet bench</a></p>
+        </div>
+        <figure class="lead-slip" aria-labelledby="lead-cap">
+          <div id="lead-slip"></div>
+          <figcaption id="lead-cap">One saved test tweet. Magenta strokes mark the character pieces the char model weighted most; grey boxes mark the words the word model weighted most.</figcaption>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: BiLSTM on the ArSarcasm test split</h2>
+          <p>The authors collected tweets from two earlier Arabic sentiment sets, asked annotators to mark sarcasm, sentiment and dialect, and released the result with a fixed train and test split. They then trained a BiLSTM over Mazajak word embeddings to detect sarcasm.</p>
+          <dl class="pair-list">
+            <div><dt>Sarcastic precision</dt><dd>0.62</dd></div>
+            <div><dt>Sarcastic recall</dt><dd>0.38</dd></div>
+            <div><dt>Sarcastic F1</dt><dd>0.46</dd></div>
+          </dl>
+          <h3>What we reproduced: word model on a development slice of the train file</h3>
+          <p>No code was released and the embeddings are not a pip package, so the BiLSTM was not rerun. A word TF-IDF stand-in on 1,688 held-out train tweets (267 sarcastic) found only 14 of 267 without class weights (F1 0.097). With balanced weights it reached F1 0.467, close to 0.46, but with recall above precision (0.588 against 0.388), the reverse of the paper. That is a difference in setup, not a test of the paper's model.</p>
+        </article>
+        <article class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: two TF-IDF arms on the 2,110 tweet test file</h2>
+          <p>Both arms use logistic regression with balanced class weights and the same training tweets. Only the features differ: whole word unigrams, or character 2 to 5 grams. The plan, the target (a gain of at least <bdi>+0.02</bdi> with the interval above 0) and the code were sealed before the test file was scored once.</p>
+          <dl class="pair-list">
+            <div><dt>Char sarcastic F1</dt><dd>0.512</dd></div>
+            <div><dt>Word sarcastic F1</dt><dd>0.475</dd></div>
+            <div><dt>Gain, 2,000 paired resamples</dt><dd><bdi>+0.037</bdi> [0.003, 0.070]</dd></div>
+            <div><dt>Tweets the arms disagree on</dt><dd>264 of 2,110</dd></div>
+          </dl>
+          <h3>Where the gain comes from on the test file</h3>
+          <p>Recall rose from 200 of 345 (0.580) to 231 of 345 (0.670), while precision moved from 200 of 497 (0.402) to 231 of 557 (0.415). Of the 264 disagreements, 133 go to the char model and 131 to the word model.</p>
+          <figure class="chart" aria-labelledby="chart-cap">
+            <div id="chart"></div>
+            <figcaption id="chart-cap">Sarcastic precision against recall for the two arms on 2,110 test tweets. The arrow runs from the word arm to the char arm.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Tweet bench: saved test tweets and both calls</h2>
+        <p class="note" id="redaction-note"></p>
+        <div class="bench-grid">
+          <div class="bench-list">
+            <h3 id="list-h">Cases</h3>
+            <ul id="case-list" aria-labelledby="list-h"></ul>
+            <div class="walk">
+              <button id="play" type="button">Walk through cases</button>
+              <button id="pause" type="button" disabled>Pause</button>
+              <span id="playstate" aria-live="polite">paused</span>
+            </div>
+          </div>
+          <div class="bench-main">
+            <div class="show" role="group" aria-label="Marks shown on the tweet">
+              <button type="button" data-show="both" aria-pressed="true">Both marks</button>
+              <button type="button" data-show="char" aria-pressed="false">Char pieces</button>
+              <button type="button" data-show="word" aria-pressed="false">Words</button>
+            </div>
+            <div id="case-slip" aria-live="polite"></div>
+            <div id="compare"></div>
+            <button id="export" type="button" class="button">Export this case</button>
+            <p class="small">The export is a JSON file with the case, both calls, the evidence terms, the data hash and the claim ids. <code>website/tools/check_export.py</code> checks it against the saved data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Dialect check on the test file</summary>
+          <p>We expected the char model to help most where words are unseen in training, which should be dialectal tweets. The share of unseen word tokens is 0.248 in 700 dialectal tweets and 0.221 in 1,410 MSA tweets. The gain is 0.041 [<bdi>-0.000</bdi>, 0.081] for dialectal tweets and 0.037 [<bdi>-0.021</bdi>, 0.092] for MSA. The intervals overlap almost fully, so a dialect effect is not shown.</p>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>Word arm: TF-IDF over word unigrams, sublinear term frequency. Char arm: TF-IDF over character 2 to 5 grams inside word boundaries, minimum document frequency 2. Both: liblinear logistic regression with balanced class weights, trained on the released train file and scored once on the released test file. Interval: 2,000 paired bootstrap resamples of test tweets.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>Both arms are linear stand-ins, so nothing here compares character features with the paper's BiLSTM. At 2,110 tweets the detectable difference is about 0.046 F1 at 80% power; the observed <bdi>+0.037</bdi> is below it and the lower end of the interval is close to 0. One split, no tuning, no Arabic normalisation. The bench cases were picked by fixed rules, not at random, and show how the models behave, not how often.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p>An independent validator refit both arms and passed 43 of 43 checks, and rejected 8 of 8 planted corruptions. A clean rerun matched 32 of 32 fields within 1e-9. Every number on this page comes from the study's claim file; the bench cases were refit with the sealed code and checked against the saved F1 of both arms before they were written.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Abu Farha and Magdy, From Arabic Sentiment Analysis to Sarcasm Detection: The ArSarcasm Dataset, OSACT workshop at LREC 2020, <a href="https://aclanthology.org/2020.osact-1.5.pdf">ACL Anthology</a>. Data: <a href="https://github.com/iabufarha/ArSarcasm">ArSarcasm repository</a>, MIT License. Tweets on the bench are shown with handles, links, email addresses and long digit runs replaced by tags, and tweets that name a person in full were left out.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of From Arabic Sentiment Analysis to Sarcasm Detection: The ArSarcasm Dataset; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

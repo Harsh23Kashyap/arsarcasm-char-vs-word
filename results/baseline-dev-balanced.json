@@ -1,0 +1,40 @@
+{
+ "slice": "train.csv 80/20 stratified seed 0",
+ "class_weight": "balanced",
+ "n_train": 6749,
+ "n_dev": 1688,
+ "n_dev_sarcastic": 267,
+ "scores": {
+  "word": {
+   "sarcastic_precision": 0.38765432098765434,
+   "sarcastic_recall": 0.5880149812734082,
+   "sarcastic_f1": 0.4672619047619048,
+   "non_sarcastic_f1": 0.8676035502958579
+  },
+  "char": {
+   "sarcastic_precision": 0.4166666666666667,
+   "sarcastic_recall": 0.6554307116104869,
+   "sarcastic_f1": 0.5094614264919942,
+   "non_sarcastic_f1": 0.8746746002231313
+  }
+ },
+ "char_minus_word_f1": {
+  "observed": 0.042199521730089395,
+  "ci95": [
+   0.006487180367324559,
+   0.07833596026509976
+  ],
+  "bootstrap_sd": 0.018168028664764625
+ },
+ "precision_floor_halfwidth": 0.05,
+ "n_min_for_floor": 857,
+ "projected_halfwidth_at_test_2110": 0.03184995853547749,
+ "dev_oov_share": {
+  "dialectal": 0.26635514018691586,
+  "msa": 0.24336283185840707
+ },
+ "dev_group_sizes": {
+  "dialectal": 550,
+  "msa": 1138
+ }
+}

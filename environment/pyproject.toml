@@ -1,0 +1,10 @@
+[project]
+name = "arsarcasm-replication"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.3.4",
+  "scipy==1.16.3",
+  "scikit-learn==1.7.2",
+  "pytest==8.4.2",
+]
